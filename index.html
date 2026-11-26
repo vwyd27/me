@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: https:; font-src data:;">
+<title>JiYong Shin | Automotive E/E Engineer</title>
+<meta name="description" content="Portfolio of JiYong Shin - aspiring Automotive Electrical & Electronic Engineer">
+<style>
+/* ===== 색상: 여기 값만 바꾸면 전체 색이 바뀝니다 ===== */
+:root{
+  --bg:#171717; --panel:#1e1e1e; --main:#87C5A9; --accent:#A31C1B;
+  --text:#f3efe8; --muted:#9a968f; --line:#2a2a2a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Helvetica Neue','Pretendard','Noto Sans KR',Arial,sans-serif;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+section{padding:120px 6vw;position:relative}
+.tag{font-size:12px;letter-spacing:.35em;color:var(--accent);font-weight:700;margin-bottom:18px;text-transform:uppercase}
+h2{font-size:clamp(34px,5vw,64px);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:56px}
+h2 em{font-style:normal;color:var(--main)}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:22px 6vw;font-size:12px;letter-spacing:.25em;background:linear-gradient(to bottom,rgba(23,23,23,.95),rgba(23,23,23,0))}
+.logo{font-weight:900;letter-spacing:.3em}.logo i{color:var(--accent);font-style:normal}
+nav ul{display:flex;gap:34px;list-style:none}
+nav ul a{opacity:.75;transition:.3s}nav ul a:hover{opacity:1;color:var(--main)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:.95fr 1.25fr;align-items:center;gap:10px;padding-top:100px;padding-bottom:60px;overflow:hidden}
+.hero .label{font-size:12px;letter-spacing:.35em;color:var(--accent);font-weight:700;margin-bottom:22px}
+.hero h1{font-size:clamp(48px,7.2vw,116px);font-weight:900;line-height:.92;letter-spacing:-.03em}
+.hero h1 span{display:block;color:var(--main)}
+.hero h1 b{display:block;color:var(--accent);font-size:.62em;margin-top:14px;text-shadow:0 0 40px rgba(163,28,27,.5)}
+.hero p{margin:28px 0 34px;max-width:430px;opacity:.75;font-size:16px}
+.btn{display:inline-block;padding:15px 34px;border:1.5px solid var(--accent);border-radius:999px;font-size:12px;letter-spacing:.3em;transition:.3s;margin:0 12px 12px 0}
+.btn:hover{background:var(--accent);box-shadow:0 0 30px rgba(163,28,27,.6)}
+.btn.ghost{border-color:#444}.btn.ghost:hover{background:transparent;border-color:var(--main);color:var(--main);box-shadow:none}
+#scene{position:relative;height:78vh;min-height:420px;cursor:grab;touch-action:pan-y}
+#scene:active{cursor:grabbing}
+#scene canvas{display:block;width:100%;height:100%}
+.hint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;color:var(--muted);pointer-events:none}
+.counter{position:absolute;right:6vw;bottom:30px;font-size:12px;letter-spacing:.3em;color:var(--muted)}.counter b{color:var(--accent)}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.about p{font-size:18px;opacity:.85;margin-bottom:22px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.stat{background:var(--panel);border:1px solid var(--line);padding:26px;border-radius:14px}
+.stat strong{display:block;font-size:32px;color:var(--main);font-weight:900;line-height:1.15}
+.stat span{font-size:13px;color:var(--muted)}
+
+/* TIMELINE */
+.timeline{position:relative;border-left:2px solid #2c2c2c;margin-left:8px;padding-left:40px}
+.item{position:relative;margin-bottom:44px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 30px;transition:.35s}
+.item:hover{border-color:var(--main);transform:translateX(6px)}
+.item::before{content:"";position:absolute;left:-49px;top:34px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--main)}
+.item.now::before{border-color:var(--accent);box-shadow:0 0 16px var(--accent)}
+.date{font-size:12px;letter-spacing:.2em;color:var(--muted);margin-bottom:8px}
+.item h3{font-size:21px;font-weight:800}
+.org{color:var(--main);font-size:15px;margin-bottom:12px}
+.item ul{padding-left:18px;color:#cfcac2;font-size:15px}.item li{margin-bottom:6px}
+.badge{display:inline-block;font-size:10px;letter-spacing:.2em;border:1px solid var(--accent);color:var(--accent);padding:3px 10px;border-radius:999px;margin-left:10px;vertical-align:middle}
+.award{margin-top:12px;padding:12px 16px;border-left:3px solid var(--accent);background:rgba(163,28,27,.08);font-size:14px;color:#e8e2d8}
+
+/* GRID CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;transition:.3s}
+.card:hover{border-color:var(--main);transform:translateY(-4px)}
+.card h4{font-size:12px;letter-spacing:.25em;color:var(--main);margin-bottom:14px}
+.card h3{font-size:19px;font-weight:800;margin-bottom:6px}
+.card .meta{font-size:12px;color:var(--muted);letter-spacing:.1em;margin-bottom:12px}
+.card ul{padding-left:18px;font-size:14.5px;color:#cfcac2}.card li{margin-bottom:6px}
+.card p{font-size:15px;color:#cfcac2}
+.chips span{display:inline-block;border:1px solid #3a3a3a;border-radius:999px;padding:6px 14px;font-size:13px;margin:0 6px 8px 0;color:#ddd}
+.cert{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #2a2a2a;font-size:14.5px}
+.cert:last-child{border:none}.cert span{color:var(--muted);font-size:12px;white-space:nowrap}
+
+/* CONTACT */
+.contact{text-align:center;padding-bottom:80px}
+.contact h2{font-size:clamp(40px,7vw,96px)}.contact h2 em{color:var(--accent)}
+.links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:12px;letter-spacing:.2em;padding:30px}
+
+.rv{opacity:0;transform:translateY(30px);transition:1s cubic-bezier(.2,.7,.2,1)}.rv.on{opacity:1;transform:none}
+@media(max-width:900px){
+  nav ul{display:none}
+  .hero,.about{grid-template-columns:1fr}
+  #scene{order:-1;height:52vh;min-height:320px}
+  section{padding:90px 6vw}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">JY<i>.</i>SHIN</div>
+  <ul>
+    <li><a href="#about">ABOUT</a></li>
+    <li><a href="#experience">EXPERIENCE</a></li>
+    <li><a href="#projects">PROJECTS</a></li>
+    <li><a href="#skills">SKILLS</a></li>
+    <li><a href="#contact">CONTACT</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="top">
+  <div>
+    <div class="label">AUTOMOTIVE / ELECTRICAL &amp; ELECTRONIC</div>
+    <h1>JIYONG<span>SHIN</span><b>E/E</b></h1>
+    <p>Electrical &amp; Electronic Engineering student at Konkuk University, designing and bench-testing hardware for vehicle electronic components at AUMOVIO.</p>
+    <a class="btn" href="#experience">VIEW CAREER</a>
+    <a class="btn ghost" href="#contact">CONTACT</a>
+  </div>
+  <div id="scene"><div class="hint">DRAG TO ROTATE</div></div>
+  <div class="counter"><b>01</b> / 05</div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about">
+  <div class="tag rv">About</div>
+  <h2 class="rv">Circuits, <em>validated</em><br>for the road.</h2>
+  <div class="about">
+    <div class="rv">
+      <p>I'm an Electrical and Electronic Engineering student at Konkuk University working toward a career in automotive E/E. At AUMOVIO's UX department I design and bench-test hardware for HKMC vehicle electronic components, including circuit verification and EMC testing.</p>
+      <p>Alongside coursework in circuit design and simulation (LTspice, Hspice), I bring bilingual technical documentation, project coordination, and cross-national collaboration experience from the ROK Air Force.</p>
+    </div>
+    <div class="stats rv">
+      <div class="stat"><strong>~515x</strong><span>Noise deviation reduction,<br>LDO vs. direct DC supply</span></div>
+      <div class="stat"><strong>Top 8</strong><span>of 200+ personnel,<br>KBSC Commander's Commendation</span></div>
+      <div class="stat"><strong>EMC</strong><span>Compliance testing to<br>automotive standards</span></div>
+      <div class="stat"><strong>KR · EN</strong><span>Native · Advanced</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE ===== -->
+<section id="experience">
+  <div class="tag rv">Experience</div>
+  <h2 class="rv">Career <em>timeline</em></h2>
+  <div class="timeline">
+
+    <div class="item now rv">
+      <div class="date">JULY 2026 — PRESENT · SEJONG, KOREA</div>
+      <h3>HW Electrical Engineering Intern <span class="badge">CURRENT</span></h3>
+      <div class="org">AUMOVIO · R&amp;D HW EE, User Experience (UX) Department</div>
+      <ul>
+        <li>Design and bench-test hardware for HKMC (Hyundai-Kia Motor Company) vehicle electronic components.</li>
+        <li>Perform circuit verification and validation using oscilloscope and DC power supply equipment.</li>
+        <li>Conduct EMC (Electromagnetic Compatibility) testing to ensure compliance with automotive standards.</li>
+      </ul>
+    </div>
+
+    <div class="item rv">
+      <div class="date">APR 2024 — JAN 2026 · SUWON, KOREA</div>
+      <h3>Ammunition Management &amp; Bilateral Liaison Specialist (Sergeant)</h3>
+      <div class="org">Republic of Korea Air Force</div>
+      <ul>
+        <li><b>Joint Asset Tracking:</b> tracked and managed ROK-U.S. joint military assets at MAGNUM; produced bilingual (Korean-English) technical documentation and official correspondence.</li>
+        <li><b>Weapon Maintenance:</b> performed missile system maintenance and management, sustaining equipment readiness.</li>
+        <li><b>Cross-National Collaboration:</b> partnered with U.S. forces on joint initiatives and organized bilateral goodwill events.</li>
+      </ul>
+    </div>
+
+    <div class="item rv">
+      <div class="date">AUG 2025 — SEP 2025 · SUWON, KOREA</div>
+      <h3>ROKAF Representative, ROK-U.S. Joint Exercise ('25 UFS)</h3>
+      <div class="org">Combined Forces Command</div>
+      <ul>
+        <li>Deployed as ROKAF representative; collaborated with pilots and joint forces to lead strategic asset allocation in large-scale combat simulations.</li>
+      </ul>
+      <div class="award"><b>Special Commendation</b> from the Commander of KBSC (ROK-U.S. CFC), recognized as one of the top 8 contributors among 200+ personnel.</div>
+    </div>
+
+    <div class="item rv">
+      <div class="date">JAN 2024 — APR 2024 · NOWON, SEOUL</div>
+      <h3>Mathematics Educational Content Creator &amp; Teaching Assistant</h3>
+      <div class="org">Megastudy (contracted to OneFIVE)</div>
+      <ul>
+        <li>Reviewed and proofread high school mathematics textbooks and mock exam questions; drafted detailed solution manuals.</li>
+        <li>Conducted 1:1 personalized Q&amp;A sessions and identified individual learning gaps to improve problem-solving skills.</li>
+      </ul>
+    </div>
+
+    <div class="item rv">
+      <div class="date">JAN 2022 — JAN 2024 · GUNPO, GYEONGGI</div>
+      <h3>Mathematics, English Teaching Assistant &amp; Class Program Manager</h3>
+      <div class="org">Thinking Method</div>
+      <ul>
+        <li>Managed learning schedules and study timelines for a dedicated class of high school and college prep students during the intensive Winter School program.</li>
+        <li>Proofread, reviewed, and revised advanced math textbooks to ensure technical accuracy and quality control.</li>
+        <li>Conducted targeted Q&amp;A sessions and personalized coaching to optimize student performance.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section id="projects">
+  <div class="tag rv">Projects</div>
+  <h2 class="rv">Design &amp; <em>simulation</em></h2>
+  <div class="grid">
+    <div class="card rv">
+      <h3>Power Delivery Circuit Design</h3>
+      <div class="meta">LTSPICE · 2025</div>
+      <ul>
+        <li>Designed and verified a PMOS-based LDO regulator.</li>
+        <li>Redesigned an MFB (Multiple Feedback) band-pass filter, shifting the center frequency from 3.3 kHz to 6 kHz.</li>
+        <li>Compared power integrity between an LDO and a direct DC supply, achieving a ~515x reduction in noise deviation.</li>
+      </ul>
+    </div>
+    <div class="card rv">
+      <h3>1T1C DRAM Cell Design &amp; Simulation</h3>
+      <div class="meta">HSPICE · AIM-SPICE · 2025</div>
+      <ul><li>Simulated 1T1C DRAM cell read/write operation and characteristics.</li></ul>
+    </div>
+    <div class="card rv">
+      <h3>Bootstrap Gate Driver Schematic Annotation</h3>
+      <div class="meta">PYTHON · PILLOW · 2025</div>
+      <ul><li>Annotated a TFT/GOA-topology bootstrap gate driver schematic with a cross-latch structure using a pixel-level wire overlay in Python.</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SKILLS ===== -->
+<section id="skills">
+  <div class="tag rv">Skills &amp; Credentials</div>
+  <h2 class="rv">What I <em>bring</em></h2>
+  <div class="grid">
+    <div class="card rv">
+      <h4>PROGRAMMING</h4>
+      <div class="chips"><span>Python</span><span>C/C++</span></div>
+      <h4 style="margin-top:14px">CIRCUIT DESIGN &amp; SIMULATION</h4>
+      <div class="chips"><span>LTspice</span><span>Hspice</span><span>AIM-Spice</span></div>
+    </div>
+    <div class="card rv">
+      <h4>LAB EQUIPMENT</h4>
+      <div class="chips"><span>Oscilloscope</span><span>Multimeter</span><span>DC Power Supply</span><span>Waveform Generator</span><span>EMC Test</span></div>
+      <h4 style="margin-top:14px">TOOLS</h4>
+      <div class="chips"><span>PowerPoint</span><span>Excel</span><span>Word</span><span>Power BI</span><span>Claude</span></div>
+    </div>
+    <div class="card rv">
+      <h4>CERTIFICATIONS</h4>
+      <div class="cert">Network Technician Class II (ICQA)<span>Dec 2023</span></div>
+      <div class="cert">Google Analytics Certificate (GA4)<span>May 2026</span></div>
+      <div class="cert">Anthropic AI Fluency Certificate<span>Jun 2026</span></div>
+      <div class="cert">NVIDIA AI on Jetson Nano<span>Jun 2026</span></div>
+      <div class="cert">Canva for Work<span>Jun 2026</span></div>
+    </div>
+    <div class="card rv">
+      <h4>EDUCATION</h4>
+      <h3>Konkuk University</h3>
+      <p>B.Eng. in Electrical and Electronic Engineering<br><span style="color:var(--muted)">Seoul · Mar 2022 – Feb 2028 (Expected)</span></p>
+      <h4 style="margin-top:20px">LANGUAGES</h4>
+      <p>Korean: Native · English: Advanced</p>
+    </div>
+    <div class="card rv">
+      <h4>ORGANIZATIONS</h4>
+      <p><b>KSAE</b> (Korean Society of Automotive Engineers)<br><span style="color:var(--muted)">Student Member · Jul 2026 – Present</span></p>
+      <p style="margin-top:12px"><b>X[deca]</b> EE Academic Club, Konkuk Univ.<br><span style="color:var(--muted)">Executive Board Member</span></p>
+    </div>
+    <div class="card rv">
+      <h4>LEADERSHIP &amp; VOLUNTEER</h4>
+      <p><b>Student Ambassador, College of Engineering</b><br><span style="color:var(--muted)">Konkuk Univ. · May – Jul 2026</span><br>Managed project timelines and promotional communication for seminars, competitions, and joint college events.</p>
+      <p style="margin-top:12px"><b>Store Operations &amp; Inventory Volunteer</b><br><span style="color:var(--muted)">Beautiful Store · Oct 2022 – Jan 2024</span><br>105 hours across 26 sessions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact" id="contact">
+  <div class="tag rv">Contact</div>
+  <h2 class="rv">Let's build<br>something <em>electric.</em></h2>
+  <div class="links rv">
+    <a class="btn" href="mailto:vwyd27@naver.com">EMAIL</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/jiyong2shin" target="_blank" rel="noopener">LINKEDIN</a>
+  </div>
+</section>
+<footer>© 2026 JIYONG SHIN · AUTOMOTIVE E/E ENGINEER</footer>
+
+<script>
+/* ---------- scroll reveal ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+}), { threshold: .12 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+/* ================= HERO: lightweight 3D wireframe scene (Canvas 2D, no external libs) =================
+   - buildCar()     : 자동차 윤곽 + 바퀴
+   - buildFloor()   : 바닥 PCB 회로 패턴
+   - buildHarness() : 차량 내부 배선 + 전류 펄스
+*/
+(function () {
+  const host = document.getElementById('scene');
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  host.insertBefore(canvas, host.firstChild);
+
+  const MINT = '135,197,169', RED = '163,28,27', HOT = '255,74,71';
+
+  /* ----- helpers ----- */
+  let seed = 11;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  function mkPath(pts) {
+    const lens = [0];
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      lens.push(lens[i - 1] + Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]));
+    }
+    return { pts, lens, total: lens[lens.length - 1] };
+  }
+  function at(p, d) {
+    d = Math.min(d, p.total - 1e-4);
+    let i = 1; while (p.lens[i] < d) i++;
+    const f = (d - p.lens[i - 1]) / (p.lens[i] - p.lens[i - 1]);
+    const a = p.pts[i - 1], b = p.pts[i];
+    return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
+  }
+  function chaikin(poly, n) {
+    for (let k = 0; k < n; k++) {
+      const out = [];
+      for (let i = 0; i < poly.length; i++) {
+        const a = poly[i], b = poly[(i + 1) % poly.length];
+        out.push([a[0] * .75 + b[0] * .25, a[1] * .75 + b[1] * .25]);
+        out.push([a[0] * .25 + b[0] * .75, a[1] * .25 + b[1] * .75]);
+      }
+      poly = out;
+    }
+    return poly;
+  }
+
+  /* ----- scene data ----- */
+  const lines = [];      // {pts:[[x,y,z]], color, alpha, w, closed}
+  const wheels = [];     // {x,y,z, angle}
+  const pulses = [];     // {path,t,sp,color,r}
+  const rings = [];
+
+  function buildCar() {
+    const profile = chaikin([
+      [-2.2, .3], [-2.25, .65], [-2.1, .86], [-1.6, .92], [-1.2, 1.0], [-.9, 1.3], [-.3, 1.38],
+      [.3, 1.4], [.7, 1.3], [1.0, .95], [1.9, .78], [2.25, .7], [2.28, .45], [2.2, .3]
+    ], 2);
+    const zs = [-.75, .75];
+    zs.forEach(z => lines.push({ pts: profile.map(p => [p[0], p[1], z]), color: MINT, alpha: .85, w: 1.4, closed: true }));
+    for (let i = 0; i < profile.length; i += 3) {
+      const p = profile[i];
+      lines.push({ pts: [[p[0], p[1], -.75], [p[0], p[1], .75]], color: MINT, alpha: .3, w: 1 });
+    }
+    /* wheels */
+    [[1.4, .82], [1.4, -.82], [-1.4, .82], [-1.4, -.82]].forEach(([x, z]) => wheels.push({ x, y: .4, z, a: 0 }));
+    /* lamps */
+    lines.push({ pts: [[-2.38, .64, -.6], [-2.38, .64, .6]], color: RED, alpha: 1, w: 4 });
+    [.55, -.55].forEach(z => lines.push({ pts: [[2.4, .52, z - .15], [2.4, .52, z + .15]], color: '223,245,234', alpha: 1, w: 4 }));
+  }
+
+  function buildHarness() {
+    [
+      [[2.15, .55, .5], [1.2, .5, .45], [.2, .45, .35], [-1, .5, .4], [-2.25, .62, .5]],
+      [[2.15, .55, -.5], [1.2, .5, -.45], [.2, .45, -.35], [-1, .5, -.4], [-2.25, .62, -.5]],
+      [[1.0, .6, 0], [.2, .55, 0], [-.6, .62, -.2], [-1.4, .55, 0], [-2.25, .64, 0]]
+    ].forEach((d, i) => {
+      const path = mkPath(d);
+      lines.push({ pts: d, color: MINT, alpha: .7, w: 1.6 });
+      for (let k = 0; k < 2; k++) pulses.push({ path, t: (i * .3 + k * .5) % 1, sp: .14 + i * .03, color: HOT, r: 3.2 });
+    });
+    /* generic electronic modules (wire boxes) */
+    [[1.25, .42, 0, .5, .12, .34], [-.15, .4, 0, .62, .12, .4], [-1.5, .44, 0, .46, .12, .32]].forEach(([x, y, z, w, h, d]) => {
+      const x0 = x - w / 2, x1 = x + w / 2, y0 = y - h / 2, y1 = y + h / 2, z0 = z - d / 2, z1 = z + d / 2;
+      [y0, y1].forEach(yy => lines.push({ pts: [[x0, yy, z0], [x1, yy, z0], [x1, yy, z1], [x0, yy, z1]], color: MINT, alpha: .8, w: 1, closed: true }));
+      [[x0, z0], [x1, z0], [x1, z1], [x0, z1]].forEach(([xx, zz]) => lines.push({ pts: [[xx, y0, zz], [xx, y1, zz]], color: MINT, alpha: .8, w: 1 }));
+      lines.push({ pts: [[x1 - .07, y1 + .01, z1 - .06]], color: RED, alpha: 1, w: 3, dot: true });
+    });
+  }
+
+  const tracePaths = [];
+  const DIRS = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+  function buildFloor() {
+    for (let i = 0; i < 54; i++) {
+      const a = rnd() * Math.PI * 2, r = 2.9 + rnd() * 1.6;
+      let x = Math.cos(a) * r * 1.25, z = Math.sin(a) * r;
+      let di = Math.round(((Math.atan2(z, x) + Math.PI * 2) % (Math.PI * 2)) / (Math.PI / 4)) % 8;
+      const pts = [[x, .01, z]];
+      const n = 3 + Math.floor(rnd() * 4);
+      for (let k = 0; k < n; k++) {
+        const rr = rnd(); if (rr < .28) di = (di + 1) % 8; else if (rr < .56) di = (di + 7) % 8;
+        const L = .5 + rnd() * 1.1; x += DIRS[di][0] * L; z += DIRS[di][1] * L;
+        pts.push([x, .01, z]);
+      }
+      lines.push({ pts, color: '120,120,115', alpha: .8, w: 1 });
+      [pts[0], pts[pts.length - 1]].forEach(p => rings.push(p));
+      tracePaths.push(mkPath(pts));
+    }
+    [2.9, 4.6].forEach((r, i) => {
+      const pts = [];
+      for (let k = 0; k < 96; k++) { const t = k / 96 * Math.PI * 2; pts.push([Math.cos(t) * r * 1.25, .005, Math.sin(t) * r]); }
+      lines.push({ pts, color: MINT, alpha: .25 - i * .1, w: 1, closed: true });
+    });
+  }
+  buildFloor(); buildCar(); buildHarness();
+  tracePaths.slice(0, 22).forEach((p, i) => pulses.push({ path: p, t: rnd(), sp: .12 + rnd() * .15, color: i % 3 === 0 ? MINT : HOT, r: 2.4 }));
+
+  /* ----- camera / projection ----- */
+  let W = 1, H = 1, dpr = 1, yaw = .8, k = 1;
+  const D = 14;
+  let pitch = .3;
+  function project(p) {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const x = p[0] * cy + p[2] * sy, z = -p[0] * sy + p[2] * cy;
+    const y = p[1] - .6;
+    const cp = Math.cos(pitch), sp = Math.sin(pitch);
+    const y2 = y * cp - z * sp, z2 = y * sp + z * cp;
+    const depth = D - z2;
+    const s = k * D / depth;
+    return [W / 2 + x * s, H * .56 - y2 * s, depth];
+  }
+  const fog = d => Math.max(.12, Math.min(1, 1 - (d - 9) / 9));
+
+  function resize() {
+    const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = w * dpr; canvas.height = h * dpr; W = w; H = h;
+    k = Math.min(w / 13, h / 6.2);
+  }
+  new ResizeObserver(resize).observe(host); resize();
+
+  /* ----- drawing ----- */
+  function stroke(pts, color, alpha, w, closed) {
+    const pr = pts.map(project);
+    ctx.beginPath();
+    pr.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+    if (closed) ctx.closePath();
+    const avg = pr.reduce((s, p) => s + p[2], 0) / pr.length;
+    ctx.strokeStyle = 'rgba(' + color + ',' + (alpha * fog(avg)).toFixed(3) + ')';
+    ctx.lineWidth = w; ctx.stroke();
+  }
+  function dot(p3, color, r, alpha) {
+    const p = project(p3);
+    const s = k * D / p[2] / (k * D / D);
+    ctx.beginPath(); ctx.arc(p[0], p[1], r * Math.min(1.4, s), 0, 7);
+    ctx.fillStyle = 'rgba(' + color + ',' + ((alpha == null ? 1 : alpha) * fog(p[2])).toFixed(3) + ')';
+    ctx.fill();
+  }
+  function wheelGeom(wl) {
+    const R = .4, out = [];
+    const ring = (r, z) => { const pts = []; for (let i = 0; i < 28; i++) { const t = i / 28 * Math.PI * 2; pts.push([wl.x + Math.cos(t) * r, wl.y + Math.sin(t) * r, z]); } return pts; };
+    const zo = wl.z + Math.sign(wl.z) * .16, zi = wl.z - Math.sign(wl.z) * .16;
+    out.push({ pts: ring(R, zo), c: '60,60,60', a: 1, w: 3 });
+    out.push({ pts: ring(R, zi), c: '60,60,60', a: .8, w: 3 });
+    out.push({ pts: ring(.28, zo), c: MINT, a: .95, w: 1.4 });
+    for (let i = 0; i < 5; i++) {
+      const t = wl.a + i * Math.PI * 2 / 5;
+      out.push({ pts: [[wl.x, wl.y, zo], [wl.x + Math.cos(t) * .28, wl.y + Math.sin(t) * .28, zo]], c: MINT, a: .95, w: 1.4 });
+    }
+    return out;
+  }
+
+  function draw() {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+
+    /* underglow */
+    const c = project([0, .02, 0]);
+    const gr = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    const pulse = .85 + Math.sin(performance.now() / 450) * .15;
+    gr.addColorStop(0, 'rgba(220,40,38,' + (.85 * pulse) + ')');
+    gr.addColorStop(.4, 'rgba(163,28,27,' + (.4 * pulse) + ')');
+    gr.addColorStop(1, 'rgba(163,28,27,0)');
+    ctx.save();
+    ctx.translate(c[0], c[1]); ctx.scale(k * 4.2, k * 4.2 * Math.sin(pitch) * 1.05);
+    ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(0, 0, 1, 0, 7); ctx.fill();
+    ctx.restore();
+
+    /* vertical beam */
+    const b0 = project([3.4, 0, -2.6]), b1 = project([3.4, 7, -2.6]);
+    ctx.beginPath(); ctx.moveTo(b0[0], b0[1]); ctx.lineTo(b1[0], b1[1]);
+    ctx.strokeStyle = 'rgba(' + RED + ',.14)'; ctx.lineWidth = 12; ctx.stroke();
+    ctx.strokeStyle = 'rgb(' + RED + ')'; ctx.lineWidth = 1.6; ctx.stroke();
+
+    /* lines (floor, car, harness) */
+    lines.forEach(l => {
+      if (l.dot) dot(l.pts[0], l.color, l.w, l.alpha);
+      else stroke(l.pts, l.color, l.alpha, l.w, l.closed);
+    });
+    rings.forEach(p => dot(p, MINT, 2.2, .55));
+    wheels.forEach(wl => wheelGeom(wl).forEach(g => stroke(g.pts, g.c, g.a, g.w, g.pts.length > 2)));
+
+    /* pulses */
+    pulses.forEach(p => {
+      const pos = at(p.path, p.t * p.path.total);
+      dot(pos, p.color, p.r * 2.2, .18);
+      dot(pos, p.color, p.r, 1);
+    });
+  }
+
+  /* ----- interaction ----- */
+  let mx = 0, my = 0, user = 0, drag = false, lastX = 0;
+  host.addEventListener('pointermove', e => {
+    const r = host.getBoundingClientRect();
+    mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5;
+    if (drag) { user += (e.clientX - lastX) * .008; lastX = e.clientX; }
+  });
+  host.addEventListener('pointerdown', e => { drag = true; lastX = e.clientX; });
+  window.addEventListener('pointerup', () => { drag = false; });
+  host.addEventListener('pointerleave', () => { mx = my = 0; });
+
+  /* ----- loop ----- */
+  let last = performance.now(), elapsed = 0, running = false, visible = true;
+  function frame(now) {
+    if (!visible) { running = false; return; }
+    requestAnimationFrame(frame);
+    const dt = Math.min((now - last) / 1000, .05); last = now; elapsed += dt;
+    if (!drag) user *= .995;
+    yaw = .8 + elapsed * .12 + user + mx * .35;
+    pitch = .3 - my * .18;
+    wheels.forEach(w => { w.a -= dt * 1.2; });
+    pulses.forEach(p => { p.t = (p.t + dt * p.sp) % 1; });
+    draw();
+  }
+  new IntersectionObserver(es => {
+    visible = es[0].isIntersecting;
+    if (visible && !running) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+  }).observe(host);
+})();
+</script>
+</body>
+</html>
